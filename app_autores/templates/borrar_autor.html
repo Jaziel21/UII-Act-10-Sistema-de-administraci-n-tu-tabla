@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Borrado{% endblock %}
+
+{% block content %}
+    <h1 style="color: #dc3545;">¿Estás seguro de borrar a {{ autor.nombre }} {{ autor.apellido }}?</h1>
+    <p>Esta acción es irreversible.</p>
+    <p><strong>Nacionalidad:</strong> {{ autor.nacionalidad|default:"N/A" }}</p>
+    <p><strong>Fecha de Nacimiento:</strong> {{ autor.fecha_nacimiento|default:"N/A" }}</p>
+    <p><strong>Biografía:</strong> {{ autor.bibliografia|default:"N/A"|truncatechars:200 }}</p>
+    <p><strong>Página Web:</strong> {% if autor.pagina_web %}<a href="{{ autor.pagina_web }}" target="_blank">{{ autor.pagina_web }}</a>{% else %}N/A{% endif %}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, Borrar</button>
+        <a href="{% url 'listar_autores' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

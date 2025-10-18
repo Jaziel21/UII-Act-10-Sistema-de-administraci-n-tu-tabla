@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Agregar Autor{% endblock %}
+
+{% block content %}
+    <h1>Agregar Nuevo Autor</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p><label for="id_nombre">Nombre:</label> <input type="text" id="id_nombre" name="nombre" required></p>
+        <p><label for="id_apellido">Apellido:</label> <input type="text" id="id_apellido" name="apellido" required></p>
+        <p><label for="id_nacionalidad">Nacionalidad:</label> <input type="text" id="id_nacionalidad" name="nacionalidad"></p>
+        <p><label for="id_fecha_nacimiento">Fecha de Nacimiento:</label> <input type="date" id="id_fecha_nacimiento" name="fecha_nacimiento"></p>
+        <p><label for="id_bibliografia">Biografía:</label> <textarea id="id_bibliografia" name="bibliografia" rows="5"></textarea></p>
+        <p><label for="id_pagina_web">Página Web:</label> <input type="url" id="id_pagina_web" name="pagina_web"></p>
+
+        <button type="submit" class="btn btn-success">Guardar Autor</button>
+        <a href="{% url 'listar_autores' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

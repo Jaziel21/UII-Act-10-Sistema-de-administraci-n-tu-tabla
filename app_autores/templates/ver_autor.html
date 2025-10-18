@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Detalle del Autor{% endblock %}
+
+{% block content %}
+    <h1>Detalle del Autor: {{ autor.nombre }} {{ autor.apellido }}</h1>
+
+    <p><strong>Nombre:</strong> {{ autor.nombre }}</p>
+    <p><strong>Apellido:</strong> {{ autor.apellido }}</p>
+    <p><strong>Nacionalidad:</strong> {{ autor.nacionalidad|default:"N/A" }}</p>
+    <p><strong>Fecha de Nacimiento:</strong> {{ autor.fecha_nacimiento|default:"N/A" }}</p>
+    <p><strong>Biografía:</strong> {{ autor.bibliografia|default:"N/A"|linebreaksbr }}</p>
+    <p><strong>Página Web:</strong>
+        {% if autor.pagina_web %}
+            <a href="{{ autor.pagina_web }}" target="_blank">{{ autor.pagina_web }}</a>
+        {% else %}
+            N/A
+        {% endif %}
+    </p>
+    <br>
+    <a href="{% url 'editar_autor' autor.id %}" class="btn btn-primary">Editar Autor</a>
+    <a href="{% url 'borrar_autor' autor.id %}" class="btn btn-danger">Borrar Autor</a>
+    <a href="{% url 'listar_autores' %}" class="btn btn-secondary">Volver al listado</a>
+{% endblock %}

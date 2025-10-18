@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Listado de Autores{% endblock %}
+
+{% block content %}
+    <h1>Listado de Autores</h1>
+    <a href="{% url 'agregar_autor' %}" class="btn btn-success">Agregar Autor</a>
+
+    {% if autores %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre Completo</th>
+                    <th>Nacionalidad</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Página Web</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for autor in autores %}
+                <tr>
+                    <td>{{ autor.nombre }} {{ autor.apellido }}</td>
+                    <td>{{ autor.nacionalidad|default:"N/A" }}</td>
+                    <td>{{ autor.fecha_nacimiento|default:"N/A" }}</td>
+                    <td>
+                        {% if autor.pagina_web %}
+                            <a href="{{ autor.pagina_web }}" target="_blank">{{ autor.pagina_web }}</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'ver_autor' autor.id %}" class="btn btn-info">Ver</a>
+                        <a href="{% url 'editar_autor' autor.id %}" class="btn btn-primary">Editar</a>
+                        <a href="{% url 'borrar_autor' autor.id %}" class="btn btn-danger">Borrar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="alert">No hay autores registrados.</p>
+    {% endif %}
+{% endblock %}
